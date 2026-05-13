@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Carbon + BioPackaging Cluster Abay</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════ TOKENS ══════════════════════ */
+:root{
+  --bg:#0a1a12; --bg1:#0d2018; --bg2:#112519; --bg3:#162e1f;
+  --gm:#1c5c38; --gl:#26784a;
+  --gold:#c9a84c; --goldd:#9a7830; --goldf:rgba(201,168,76,.14); --goldb:rgba(201,168,76,.25);
+  --text:#ede8dc; --muted:rgba(237,232,220,.55); --faint:rgba(237,232,220,.18);
+  --blue:#88B9F5; --green-soft:#7DCBA4; --red-soft:#F5887A;
+  --serif:'EB Garamond',Georgia,serif;
+  --sans:'Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --nav-h:58px;
+  --max:1140px;
+  --r:6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.65;overflow-x:hidden}
+
+/* ══════════════════════ NAV ══════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:var(--nav-h);
+  background:rgba(10,26,18,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:.5px solid var(--goldb);
+  display:flex;align-items:center;
+  transition:box-shadow .3s;
+}
+#nav.scrolled{box-shadow:0 2px 24px rgba(0,0,0,.45)}
+.nav-inner{
+  max-width:var(--max);margin:0 auto;padding:0 24px;
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+  font-family:var(--serif);font-size:15px;color:var(--gold);
+  letter-spacing:.06em;white-space:nowrap;
+}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{
+  color:var(--muted);font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+  padding:6px 12px;border-radius:3px;text-decoration:none;
+  transition:color .15s,background .15s;white-space:nowrap;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);background:var(--goldf)}
+.nav-burger{display:none;background:none;border:.5px solid var(--goldb);color:var(--gold);
+  padding:6px 10px;border-radius:3px;cursor:pointer;font-size:18px}
+#mob-menu{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;z-index:99;
+  background:rgba(10,26,18,.97);border-bottom:.5px solid var(--goldb);
+  padding:12px 24px 16px;flex-direction:column;gap:4px;
+}
+#mob-menu.open{display:flex}
+#mob-menu a{color:var(--muted);font-size:13px;letter-spacing:.05em;text-transform:uppercase;
+  padding:10px 4px;text-decoration:none;border-bottom:.5px solid rgba(201,168,76,.08)}
+#mob-menu a:last-child{border-bottom:none}
+#mob-menu a:hover{color:var(--gold)}
+
+/* ══════════════════════ SHARED ══════════════════════ */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:88px 0 72px}
+.sec-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.sec-title{font-family:var(--serif);font-size:clamp(26px,3.5vw,42px);font-weight:500;line-height:1.18;color:var(--text);margin-bottom:10px}
+.sec-sub{font-size:13px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-bottom:36px}
+.divider{height:.5px;background:linear-gradient(90deg,var(--gold),transparent 75%);margin:0 0 36px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--bg2);border:.5px solid var(--goldb);border-radius:var(--r);padding:18px 20px}
+.kpi-card{background:var(--bg3);border:.5px solid var(--goldb);border-radius:var(--r);padding:14px 16px;text-align:center}
+.kpi-num{font-family:var(--serif);font-size:clamp(20px,2.5vw,28px);color:var(--text);line-height:1.1}
+.kpi-lbl{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:4px;line-height:1.4}
+.ct{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.cv{font-family:var(--serif);font-size:22px;color:var(--text)}
+.cd{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;letter-spacing:.04em}
+.bg{background:rgba(30,96,64,.5);color:#7DCBA4;border:.5px solid rgba(125,203,164,.3)}
+.ba{background:rgba(201,168,76,.12);color:var(--gold);border:.5px solid var(--goldb)}
+.bb{background:rgba(50,110,200,.15);color:#88B9F5;border:.5px solid rgba(136,185,245,.3)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{text-align:left;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);
+  padding:8px 12px;border-bottom:.5px solid var(--goldb);font-weight:500}
+.tbl td{padding:8px 12px;color:var(--text);border-bottom:.5px solid rgba(201,168,76,.07);vertical-align:middle;line-height:1.4}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(255,255,255,.025)}
+.strip{padding:14px 18px;border-radius:var(--r);display:flex;align-items:flex-start;gap:13px}
+.sg{background:rgba(30,96,64,.2);border:.5px solid rgba(30,96,64,.4)}
+.sa{background:rgba(201,168,76,.07);border:.5px solid var(--goldb)}
+.sb{background:rgba(50,110,200,.08);border:.5px solid rgba(88,150,240,.28)}
+.sico{font-size:20px;opacity:.85;flex-shrink:0;margin-top:2px}
+.strip-title{font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.strip p{font-size:12px;color:var(--muted);line-height:1.55}
+ul.dots{list-style:none;display:flex;flex-direction:column;gap:6px}
+ul.dots li{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:var(--text);line-height:1.5}
+ul.dots li::before{content:'';flex-shrink:0;width:4px;height:4px;border-radius:50%;background:var(--gold);margin-top:7px}
+.pr{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.pl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.pt{height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.pf{height:100%;border-radius:3px;background:var(--gold)}
+.pfg{background:var(--gl)}.pfb{background:#5590dc}
+
+/* ══════════════════════ SCROLL REVEAL ══════════════════════ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.up{opacity:0;transform:translateY(0) scaleY(.9)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ══════════════════════ HERO ══════════════════════ */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;padding-top:calc(var(--nav-h) + 32px);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 110%,rgba(26,64,48,.55) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 20%,rgba(201,168,76,.06) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:absolute;inset:0;opacity:.04;
+  background-image:linear-gradient(var(--goldb) 1px,transparent 1px),
+    linear-gradient(90deg,var(--goldb) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-inner{max-width:var(--max);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.hero-eyebrow{
+  font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:20px;opacity:0;animation:hfu .7s .2s ease forwards;
+}
+.hero-title{
+  font-family:var(--serif);font-size:clamp(36px,5.5vw,72px);font-weight:500;
+  line-height:1.08;color:var(--text);margin-bottom:18px;
+  opacity:0;animation:hfu .8s .4s ease forwards;
+}
+.hero-title em{color:var(--gold);font-style:normal}
+.hero-sub{
+  font-size:clamp(13px,1.6vw,16px);color:var(--muted);max-width:640px;line-height:1.7;
+  margin-bottom:40px;
+  opacity:0;animation:hfu .7s .65s ease forwards;
+}
+.hero-kpis{
+  display:flex;gap:16px;flex-wrap:wrap;margin-bottom:44px;
+  opacity:0;animation:hfu .7s .85s ease forwards;
+}
+.hkpi{
+  background:var(--bg2);border:.5px solid var(--goldb);border-radius:var(--r);
+  padding:14px 20px;min-width:140px;
+}
+.hkpi-v{font-family:var(--serif);font-size:clamp(20px,2.5vw,28px);color:var(--gold);line-height:1}
+.hkpi-l{font-size:10px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-top:4px;line-height:1.3}
+.hero-btns{
+  display:flex;gap:12px;flex-wrap:wrap;
+  opacity:0;animation:hfu .6s 1.05s ease forwards;
+}
+.btn-gold{
+  background:var(--gold);color:#0a1a12;font-size:12px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;padding:12px 28px;border-radius:3px;
+  text-decoration:none;border:none;cursor:pointer;transition:opacity .15s;
+}
+.btn-gold:hover{opacity:.85}
+.btn-outline{
+  background:transparent;color:var(--gold);font-size:12px;
+  letter-spacing:.08em;text-transform:uppercase;padding:11px 28px;
+  border:.5px solid var(--goldb);border-radius:3px;text-decoration:none;
+  transition:background .15s;cursor:pointer;
+}
+.btn-outline:hover{background:var(--goldf)}
+.hero-scroll{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  opacity:0;animation:hfu .6s 1.4s ease forwards;
+}
+.hero-scroll span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hero-scroll-line{width:1px;height:36px;background:linear-gradient(var(--goldb),transparent);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:.9}}
+@keyframes hfu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* section dividers */
+.sec-accent{width:48px;height:2px;background:var(--gold);margin-bottom:22px;border-radius:1px}
+
+/* ══════════════════════ S1 MARKET ══════════════════════ */
+#market{background:var(--bg)}
+.market-problem{
+  display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin-bottom:48px;
+}
+.market-problem-text h3{
+  font-family:var(--serif);font-size:clamp(20px,2.5vw,28px);color:var(--text);
+  line-height:1.25;margin-bottom:14px;
+}
+.market-problem-text h3 em{color:var(--gold);font-style:normal}
+.market-problem-text p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px}
+.stat-block{
+  background:var(--bg2);border:.5px solid var(--goldb);border-radius:var(--r);
+  padding:24px;display:flex;flex-direction:column;gap:12px;
+}
+.stat-row-item{display:flex;justify-content:space-between;align-items:center;font-size:13px;
+  padding:8px 0;border-bottom:.5px solid rgba(201,168,76,.07)}
+.stat-row-item:last-child{border-bottom:none}
+.stat-row-item .label{color:var(--muted)}
+.stat-row-item .val{font-family:var(--serif);font-size:16px;color:var(--gold)}
+
+/* ══════════════════════ S2 ESG/CARBON ══════════════════════ */
+#esg{background:var(--bg1)}
+.esg-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+.esg-card{
+  border-radius:var(--r);padding:20px;border:.5px solid;
+  transition:transform .25s,border-color .25s;cursor:default;
+}
+.esg-card:hover{transform:translateY(-4px)}
+.esg-e{background:rgba(30,96,64,.18);border-color:rgba(30,96,64,.5)}
+.esg-e:hover{border-color:rgba(30,96,64,.85)}
+.esg-s{background:rgba(50,110,200,.1);border-color:rgba(88,150,240,.3)}
+.esg-s:hover{border-color:rgba(88,150,240,.65)}
+.esg-g{background:rgba(201,168,76,.08);border-color:var(--goldb)}
+.esg-g:hover{border-color:var(--gold)}
+.esg-letter{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1;margin-bottom:10px}
+.esg-e .esg-letter{color:#7DCBA4}.esg-s .esg-letter{color:#88B9F5}.esg-g .esg-letter{color:var(--gold)}
+.esg-card h4{font-family:var(--serif);font-size:17px;color:var(--text);margin-bottom:8px}
+.esg-card p{font-size:12px;color:var(--muted);line-height:1.6}
+.carbon-flow{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+
+/* ══════════════════════ S3 TECHNOLOGY ══════════════════════ */
+#tech{background:var(--bg)}
+.process-chain{
+  display:flex;align-items:stretch;gap:0;margin:24px 0 32px;
+  position:relative;
+}
+.pc-step{
+  flex:1;background:var(--bg2);border:.5px solid var(--goldb);
+  border-radius:var(--r);padding:18px 14px;text-align:center;
+  position:relative;cursor:default;
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.pc-step:hover{
+  border-color:var(--gold);background:rgba(201,168,76,.09);
+  transform:translateY(-5px);z-index:2;
+}
+.pc-step+.pc-step{margin-left:28px}
+.pc-step+.pc-step::before{
+  content:'→';position:absolute;left:-21px;top:50%;transform:translateY(-50%);
+  color:var(--gold);font-size:16px;z-index:3;
+}
+.pc-icon{font-size:26px;margin-bottom:8px;display:block}
+.pc-name{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.pc-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.pc-step.hi{border-color:rgba(201,168,76,.5);background:rgba(201,168,76,.07)}
+.pc-step.hi:hover{background:rgba(201,168,76,.14)}
+.lifecycle-wrap{margin:24px 0}
+.lc-bars{display:flex;align-items:flex-end;gap:8px;margin-bottom:12px}
+.lc-b{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.lc-bar{
+  width:100%;border-radius:3px 3px 0 0;background:var(--gm);border:.5px solid var(--goldb);
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;
+  transition:filter .2s;cursor:default;
+}
+.lc-bar:hover{filter:brightness(1.3)}
+.lc-bar span{font-family:var(--serif);font-size:13px;color:var(--gold)}
+.lc-yr{font-size:10px;color:var(--gold);letter-spacing:.06em}
+.lc-lbl{font-size:9.5px;color:var(--muted);text-align:center;line-height:1.35}
+
+/* ══════════════════════ S4 ECONOMY ══════════════════════ */
+#economy{background:var(--bg1)}
+.capex-bars{display:flex;gap:10px;align-items:flex-end;margin:16px 0 8px}
+.cx-bar-g{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.cx-bar{
+  width:100%;border-radius:3px 3px 0 0;display:flex;align-items:flex-end;
+  justify-content:center;padding-bottom:3px;cursor:default;
+  transition:filter .2s;
+}
+.cx-bar:hover{filter:brightness(1.25)}
+.cx-bar span{font-family:var(--serif);font-size:11px;color:var(--gold)}
+.cx-lbl{font-size:9.5px;color:var(--muted);text-align:center;line-height:1.35}
+.revenue-chart-wrap{background:var(--bg2);border:.5px solid var(--goldb);border-radius:var(--r);padding:18px 20px}
+.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.cmp-card{border-radius:var(--r);padding:18px 16px;border:.5px solid;cursor:default;transition:transform .22s}
+.cmp-card:hover{transform:translateY(-4px)}
+.cmp-own{background:rgba(30,96,64,.18);border-color:rgba(30,96,64,.55)}
+.cmp-imp{background:var(--bg2);border-color:var(--goldb)}
+.cmp-pla{background:rgba(200,60,50,.1);border-color:rgba(200,60,50,.3)}
+.cmp-price{font-family:var(--serif);font-size:clamp(20px,2.5vw,28px);margin-bottom:6px}
+.cmp-own .cmp-price{color:#7DCBA4}
+.cmp-pla .cmp-price{color:#F5887A}
+.cmp-imp .cmp-price{color:var(--gold)}
+
+/* ══════════════════════ S5 ROADMAP ══════════════════════ */
+#roadmap{background:var(--bg)}
+.timeline{position:relative;margin:32px 0}
+.tl-spine{
+  position:absolute;left:50%;top:0;bottom:0;width:1px;
+  background:linear-gradient(var(--goldb),transparent 95%);
+  transform:translateX(-50%);
+}
+.tl-item{
+  display:flex;gap:32px;align-items:flex-start;margin-bottom:36px;
+  position:relative;
+}
+.tl-item:nth-child(odd){flex-direction:row}
+.tl-item:nth-child(even){flex-direction:row-reverse}
+.tl-content{
+  flex:1;background:var(--bg2);border:.5px solid var(--goldb);border-radius:var(--r);
+  padding:18px 20px;cursor:default;transition:border-color .2s,background .2s;
+}
+.tl-content:hover{border-color:var(--gold);background:rgba(201,168,76,.06)}
+.tl-item:nth-child(1) .tl-content{border-color:rgba(30,96,64,.6);background:rgba(30,96,64,.15)}
+.tl-item:nth-child(2) .tl-content{border-color:rgba(201,168,76,.4)}
+.tl-item:nth-child(3) .tl-content{border-color:rgba(50,110,200,.35);background:rgba(50,110,200,.06)}
+.tl-dot-wrap{width:48px;flex-shrink:0;display:flex;justify-content:center;padding-top:20px}
+.tl-dot{
+  width:16px;height:16px;border-radius:50%;border:2px solid var(--goldd);
+  background:var(--bg);position:relative;z-index:1;
+}
+.tl-dot.done{border-color:var(--gl);background:var(--gl)}
+.tl-dot.active{border-color:var(--gold);background:var(--gold)}
+.tl-year{font-size:10px;letter-spacing:.1em;color:var(--gold);margin-bottom:4px}
+.tl-head{font-family:var(--serif);font-size:19px;color:var(--text);margin-bottom:8px}
+.tl-tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:10px;
+  letter-spacing:.04em;margin-bottom:10px}
+.tl-tag-a{background:rgba(30,96,64,.4);color:#7DCBA4;border:.5px solid rgba(30,96,64,.6)}
+.tl-tag-b{background:var(--goldf);color:var(--gold);border:.5px solid var(--goldb)}
+.tl-tag-c{background:rgba(50,110,200,.18);color:#88B9F5;border:.5px solid rgba(88,150,240,.3)}
+
+/* ══════════════════════ PARTNERS ══════════════════════ */
+#team{background:var(--bg1)}
+.partner-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:28px}
+.p-card{
+  background:var(--bg2);border:.5px solid var(--goldb);border-radius:var(--r);
+  padding:18px 12px;text-align:center;cursor:default;
+  transition:border-color .2s,background .2s,transform .22s;
+}
+.p-card:hover{border-color:var(--gold);background:rgba(201,168,76,.07);transform:translateY(-4px)}
+.p-icon{
+  width:46px;height:46px;border-radius:50%;margin:0 auto 10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;border:.5px solid var(--goldb);background:rgba(201,168,76,.08);
+}
+.p-name{font-family:var(--serif);font-size:14px;color:var(--text);margin-bottom:4px;line-height:1.2}
+.p-role{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;line-height:1.4}
+.p-desc{font-size:10.5px;color:var(--muted);line-height:1.5}
+
+/* ══════════════════════ CTA ══════════════════════ */
+#cta{
+  background:var(--bg);
+  position:relative;overflow:hidden;padding:100px 0 80px;
+}
+#cta::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 100%,rgba(26,64,48,.5) 0%,transparent 65%);
+}
+.cta-inner{position:relative;z-index:1;text-align:center;max-width:780px;margin:0 auto;padding:0 24px}
+.cta-title{
+  font-family:var(--serif);font-size:clamp(28px,4vw,52px);font-weight:500;
+  color:var(--text);line-height:1.15;margin-bottom:16px;
+}
+.cta-title em{color:var(--gold);font-style:normal}
+.cta-sub{font-size:13px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:36px}
+.contacts-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:40px 0 36px;text-align:left}
+.c-card{background:var(--bg2);border:.5px solid var(--goldb);border-radius:var(--r);padding:18px 18px 16px}
+.c-org{font-family:var(--serif);font-size:16px;color:var(--gold);margin-bottom:3px}
+.c-role{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.c-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);margin-bottom:5px}
+.c-ico{font-size:13px;opacity:.7}
+.cta-badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.cbadge{padding:5px 14px;border-radius:20px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:.5px solid}
+.cb-g{color:#7DCBA4;border-color:rgba(30,96,64,.6);background:rgba(30,96,64,.2)}
+.cb-a{color:var(--gold);border-color:var(--goldb);background:var(--goldf)}
+.cb-b{color:#88B9F5;border-color:rgba(88,150,240,.3);background:rgba(50,110,200,.1)}
+
+/* ══════════════════════ FOOTER ══════════════════════ */
+footer{
+  background:var(--bg1);border-top:.5px solid var(--goldb);
+  padding:20px 24px;text-align:center;
+  font-size:10px;color:rgba(237,232,220,.3);letter-spacing:.07em;
+}
+
+/* ══════════════════════ RESPONSIVE ══════════════════════ */
+@media(max-width:860px){
+  .g2,.g3,.g4{grid-template-columns:1fr!important}
+  .market-problem{grid-template-columns:1fr}
+  .process-chain{flex-direction:column;gap:8px}
+  .pc-step+.pc-step{margin-left:0}
+  .pc-step+.pc-step::before{content:'↓';left:50%;top:-20px;transform:translateX(-50%)}
+  .esg-pillars,.compare-grid,.partner-row,.contacts-row{grid-template-columns:1fr!important}
+  .tl-spine{display:none}
+  .tl-item,.tl-item:nth-child(even){flex-direction:column!important;gap:0}
+  .tl-dot-wrap{display:none}
+  .capex-bars{flex-wrap:wrap}
+  .cx-bar-g{min-width:80px;flex:unset;width:calc(25% - 8px)}
+  .nav-links{display:none}
+  .nav-burger{display:block}
+  .hero-kpis{gap:10px}
+  .hkpi{min-width:unset;flex:1;padding:10px 12px}
+  .lc-bars{overflow-x:auto;padding-bottom:8px}
+  .lc-b{min-width:70px}
+}
+@media(max-width:480px){
+  .hkpi{min-width:130px}
+  .hero-btns{flex-direction:column}
+  .btn-gold,.btn-outline{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ NAV ══════════════════════ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">Carbon + BioPackaging · Abay</div>
+    <div class="nav-links">
+      <a href="#market">Рынок</a>
+      <a href="#esg">ESG</a>
+      <a href="#tech">Технологии</a>
+      <a href="#economy">Экономика</a>
+      <a href="#roadmap">Дорожная карта</a>
+      <a href="#team">Партнёры</a>
+      <a href="#cta" class="btn-outline" style="font-size:11px;padding:6px 16px">Контакты</a>
+    </div>
+    <button class="nav-burger" onclick="toggleMenu()" aria-label="Меню">☰</button>
+  </div>
+</nav>
+<div id="mob-menu">
+  <a href="#market" onclick="closeMenu()">Рынок</a>
+  <a href="#esg" onclick="closeMenu()">ESG и Углерод</a>
+  <a href="#tech" onclick="closeMenu()">Технологии</a>
+  <a href="#economy" onclick="closeMenu()">Экономика</a>
+  <a href="#roadmap" onclick="closeMenu()">Дорожная карта</a>
+  <a href="#team" onclick="closeMenu()">Команда и Партнёры</a>
+  <a href="#cta" onclick="closeMenu()">Контакты</a>
+</div>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Область Абай · СИЯП · Казахстан · Май 2026</div>
+    <h1 class="hero-title">
+      Carbon + <em>BioPackaging</em><br>Cluster Abay
+    </h1>
+    <p class="hero-sub">
+      Первый в Центральной Азии промышленный кластер по реабилитации земель СИЯП через карбоновые фермы и производство биоразлагаемой упаковки из мискантуса. Флагман углеродной нейтральности Казахстана к 2060 году.
+    </p>
+    <div class="hero-kpis">
+      <div class="hkpi">
+        <div class="hkpi-v">726 000 га</div>
+        <div class="hkpi-l">Пригодных земель СИЯП</div>
+      </div>
+      <div class="hkpi">
+        <div class="hkpi-v">18–33 млн $</div>
+        <div class="hkpi-l">CAPEX инвестиций (пилот)</div>
+      </div>
+      <div class="hkpi">
+        <div class="hkpi-v">IRR 14–22%</div>
+        <div class="hkpi-l">Внутренняя норма доходности</div>
+      </div>
+      <div class="hkpi">
+        <div class="hkpi-v">1.45 млн т</div>
+        <div class="hkpi-l">CO₂/год на плато</div>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#economy" class="btn-gold">Финансовая модель</a>
+      <a href="#cta" class="btn-outline">Связаться с командой</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Прокрутите вниз</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════ S1 MARKET ══════════════════════ -->
+<section id="market">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">Блок 1 — Проблема и рынок</div>
+      <div class="sec-accent"></div>
+      <h2 class="sec-title">Почему здесь и почему сейчас</h2>
+      <div class="sec-sub">Конвергенция трёх мегатрендов формирует уникальное окно возможностей</div>
+    </div>
+    <div class="market-problem reveal reveal-delay-1">
+      <div class="market-problem-text">
+        <h3>1,85 млн га деградированных земель СИЯП ждут <em>новой жизни</em></h3>
+        <p>В апреле 2026 года Правительство РК перевело 832,9 тыс. га бывшего Семипалатинского полигона в земли запаса области Абай — крупнейший потенциальный ресурс для углеродного земледелия и биоэкономики в СНГ.</p>
+        <p>Одновременно рынок бумажной упаковки ЦА растёт на 6–8%/год: запрет пластика, ESG-требования ЕС и взрывной e-commerce создают дефицит экологичной упаковки, который некому закрыть.</p>
+        <p>ТОО «Казполиграф» — крупнейший производитель упаковки в РК — после модернизации 2025 года располагает мощностью 432 млн ед./год Pure-Pak, но критически зависит от импортного сырья (45% себестоимости).</p>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <span class="badge bg">Рынок ЦА $2.5 млрд к 2029</span>
+          <span class="badge ba">CAGR +5–7%</span>
+          <span class="badge bb">505 тыс. га — Абай</span>
+        </div>
+      </div>
+      <div class="stat-block">
+        <div class="ct">Ключевые рыночные параметры</div>
+        <div class="stat-row-item"><span class="label">Рынок упаковки ЦА (2025)</span><span class="val">$2.03–2.29 млрд</span></div>
+        <div class="stat-row-item"><span class="label">Рост бумаж. сегмента CAGR</span><span class="val">5.8–7.2%</span></div>
+        <div class="stat-row-item"><span class="label">Доля РК в экспорте ЦА</span><span class="val">18% → 30% (2029)</span></div>
+        <div class="stat-row-item"><span class="label">Рост ВВП Узбекистан</span><span class="val">+7.7–8%/год</span></div>
+        <div class="stat-row-item"><span class="label">Цена импортной целлюлозы</span><span class="val">$380–520/т CIF</span></div>
+        <div class="stat-row-item"><span class="label">Себестоимость мискантус-пульпы</span><span class="val">$120–180/т</span></div>
+        <div class="stat-row-item"><span class="label">Снижение себестоимости гофро</span><span class="val">−18–25%</span></div>
+        <div class="stat-row-item"><span class="label">Цена VCM карбон (2026)</span><span class="val">$12/тCO₂e (+5%/год)</span></div>
+      </div>
+    </div>
+
+    <div class="g4 reveal reveal-delay-2">
+      <div class="kpi-card"><div class="kpi-num">80+ лет</div><div class="kpi-lbl">ТОО «Казполиграф» на рынке</div></div>
+      <div class="kpi-card"><div class="kpi-num">432 млн</div><div class="kpi-lbl">ед./год Pure-Pak после модернизации</div></div>
+      <div class="kpi-card"><div class="kpi-num">5–7%</div><div class="kpi-lbl">CAGR рынка eco-packaging ЦА</div></div>
+      <div class="kpi-card"><div class="kpi-num">200–500</div><div class="kpi-lbl">новых рабочих мест региона</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ S2 ESG/CARBON ══════════════════════ -->
+<section id="esg">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">Блок 2 — ESG и Углеродные кредиты</div>
+      <div class="sec-accent"></div>
+      <h2 class="sec-title">Зелёная миссия и углеродный доход</h2>
+      <div class="sec-sub">Три столпа ESG · VCM/AIFC · Углеродная нейтральность РК к 2060</div>
+    </div>
+    <div class="esg-pillars reveal reveal-delay-1">
+      <div class="esg-card esg-e">
+        <div class="esg-letter">E</div>
+        <h4>Environmental</h4>
+        <p>Секвестрация 1.45 млн тCO₂/год на плато 726 тыс. га. «Locked carbon» в биоупаковке. Фиторемедиация радиоактивных почв СИЯП. Замещение пластика: −60% CO₂ на единицу упаковки. 100% биоразлагаемость продукции — FSC/EU Green Deal.</p>
+      </div>
+      <div class="esg-card esg-s">
+        <div class="esg-letter">S</div>
+        <h4>Social</h4>
+        <p>200–500 прямых рабочих мест + косвенный мультипликатор 2–3x. Реабилитация СИЯП — исторический долг перед населением Семея. Снижение онкологических рисков через снижение пыления радиоактивных частиц. Передача агротехнологий местным фермерам.</p>
+      </div>
+      <div class="esg-card esg-g">
+        <div class="esg-letter">G</div>
+        <h4>Governance</h4>
+        <p>SPV в МФЦА — английское право, защита инвесторов. ГЧП с маслихатом и СПК «Абай». Ежеквартальный аудит Verra + публичный ESG-отчёт по GRI. Блокчейн-реестр кредитов на AIX AIFC. Радиационный паспорт каждой партии биомассы (НЯЦ).</p>
+      </div>
+    </div>
+
+    <div class="carbon-flow reveal reveal-delay-2">
+      <div>
+        <div class="ct">Потенциал углеродных кредитов</div>
+        <div class="card" style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+            <span style="font-size:12px;color:var(--muted)">Секвестрация мискантусом</span>
+            <span style="font-family:var(--serif);font-size:18px;color:var(--green-soft)">1.5–3.5 тCO₂/га/год</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+            <span style="font-size:12px;color:var(--muted)">При 726 000 га на плато</span>
+            <span style="font-family:var(--serif);font-size:18px;color:var(--green-soft)">1.45 млн тCO₂/год</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font-size:12px;color:var(--muted)">Доход VCM при $12/т</span>
+            <span style="font-family:var(--serif);font-size:18px;color:var(--gold)">$11–17 млн/год</span>
+          </div>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Нацпрограмма</th><th>Вклад кластера</th></tr></thead>
+          <tbody>
+            <tr><td>Carbon Neutrality 2060</td><td>~1.1% годовой цели при плато</td></tr>
+            <tr><td>«Таза Қазақстан»</td><td>Рекультивация СИЯП, −пластик</td></tr>
+            <tr><td>KAZ ETS + Paris Art.6</td><td>Офсеты + экспорт VCU</td></tr>
+            <tr><td>Концепция зелёной экономики</td><td>Биоэкономика, экспорт ЦА/ЕС</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="strip sg">
+          <span class="sico">💹</span>
+          <div>
+            <div class="strip-title" style="color:var(--green-soft)">Доходность карбона</div>
+            <p>Цена VCM $15 → IRR 21%+. При $8 — IRR 9–11% (удерживает биомасса). Диверсификация нейтрализует волатильность. Доля карбона в доходах: 55–65% первые годы → стабилизируется на 40–45%.</p>
+          </div>
+        </div>
+        <div class="strip sa">
+          <span class="sico">📋</span>
+          <div>
+            <div class="strip-title" style="color:var(--gold)">Стандарты верификации</div>
+            <p>Verra VCS VM0042 · Gold Standard · AIFC Carbon Platform (AIX) · ISO 14064 · GRI Standards · TCFD · Радиационный паспорт НЯЦ (ежеквартально)</p>
+          </div>
+        </div>
+        <div class="strip sb">
+          <span class="sico">🌍</span>
+          <div>
+            <div class="strip-title" style="color:var(--blue)">EU & Китай — экспортный аргумент</div>
+            <p>EU Packaging Regulation 2025 требует &gt;30% биогенного содержания к 2030. Китайский рынок ESG-упаковки растёт +12%/год. «Carbon-Neutral Packaging» — сильный бренд для экспорта.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ S3 TECHNOLOGY ══════════════════════ -->
+<section id="tech">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">Блок 3 — Агрономия и Производство</div>
+      <div class="sec-accent"></div>
+      <h2 class="sec-title">От поля до биоупаковки</h2>
+      <div class="sec-sub">Miscanthus × giganteus · Soda-pulping · Крафт-бумага · Pure-Pak</div>
+    </div>
+
+    <!-- lifecycle -->
+    <div class="reveal reveal-delay-1">
+      <div class="ct" style="margin-bottom:12px">Жизненный цикл мискантуса на землях СИЯП (урожайность сухой биомассы, т/га)</div>
+      <div class="lc-bars">
+        <div class="lc-b">
+          <div class="lc-bar" style="height:44px"><span>—</span></div>
+          <div class="lc-yr">Год 1</div><div class="lc-lbl">Посадка<br>ризом</div>
+        </div>
+        <div class="lc-b">
+          <div class="lc-bar" style="height:64px;background:rgba(28,92,56,.7)"><span>3–5 т</span></div>
+          <div class="lc-yr">Год 2</div><div class="lc-lbl">Первый<br>укос</div>
+        </div>
+        <div class="lc-b">
+          <div class="lc-bar" style="height:98px"><span>8–12 т</span></div>
+          <div class="lc-yr">Год 3</div><div class="lc-lbl">Рост</div>
+        </div>
+        <div class="lc-b">
+          <div class="lc-bar" style="height:130px;background:#1E7048"><span>13–18 т</span></div>
+          <div class="lc-yr">Год 5</div><div class="lc-lbl">Плато</div>
+        </div>
+        <div class="lc-b">
+          <div class="lc-bar" style="height:160px;background:#228052;border-color:rgba(201,168,76,.5)"><span>15–25 т</span></div>
+          <div class="lc-yr">Год 7+</div><div class="lc-lbl">Максимум</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- process chain -->
+    <div class="reveal reveal-delay-2" style="margin-top:20px">
+      <div class="ct" style="margin-bottom:12px">Технологическая цепочка — наведите на шаг для деталей</div>
+      <div class="process-chain">
+        <div class="pc-step">
+          <span class="pc-icon">🌾</span>
+          <div class="pc-name">Агрономия</div>
+          <div class="pc-desc">Уборка зимой. Измельчение 2–5 см. Фракционирование стебля. Drip-орошение 250–350 мм/сезон</div>
+        </div>
+        <div class="pc-step">
+          <span class="pc-icon">⚙️</span>
+          <div class="pc-name">Предобработка</div>
+          <div class="pc-desc">Автогидролиз. Удаление гемицеллюлоз. Механическое уплотнение. CAPEX: 450 тыс. ₸/га</div>
+        </div>
+        <div class="pc-step hi">
+          <span class="pc-icon">🧪</span>
+          <div class="pc-name">Soda-Варка</div>
+          <div class="pc-desc">NaOH, 150–160°C, 30–50 мин. Без серы — экологичнее Kraft. Выход пульпы <strong style="color:var(--gold)">48–60%</strong></div>
+        </div>
+        <div class="pc-step">
+          <span class="pc-icon">📜</span>
+          <div class="pc-name">Крафт-бумага</div>
+          <div class="pc-desc">Отбелка ECF/TCF. Размол. Бумагоделание. Завод 20–40 тыс. т/год. Разрывная длина &gt;8 000 м</div>
+        </div>
+        <div class="pc-step hi">
+          <span class="pc-icon">📦</span>
+          <div class="pc-name">Биоупаковка</div>
+          <div class="pc-desc">Pure-Pak, гофротара, крафт-мешки, BiB 8–10 л. «Carbon negative» сертификат. Экспорт ЦА/ЕС/КНР</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g3 reveal reveal-delay-3" style="margin-top:20px">
+      <div class="card">
+        <div class="ct">Содержание целлюлозы</div>
+        <div class="cv">42–51%</div>
+        <div class="cd">в сухой биомассе стебля мискантуса — выше, чем у пшеничной соломы</div>
+      </div>
+      <div class="card">
+        <div class="ct">Побочные продукты (+10–15% маржи)</div>
+        <div class="cv" style="font-size:15px">Лигнин · Гемицеллюлозы · Тепло</div>
+        <div class="cd">Лигнин (Soda) → клеи, композиты, энергетика. Регенерация щёлочи — тепловой самобаланс</div>
+      </div>
+      <div class="card">
+        <div class="ct">Срок плантации без пересева</div>
+        <div class="cv">25–30 лет</div>
+        <div class="cd">Одна посадка ризом → устойчивый урожай 25–30 сезонов. Нет конкуренции с продовольствием</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ S4 ECONOMY ══════════════════════ -->
+<section id="economy">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">Блок 4 — Экономика и Финансы</div>
+      <div class="sec-accent"></div>
+      <h2 class="sec-title">Финансовая эффективность</h2>
+      <div class="sec-sub">CAPEX · OPEX · Прогноз выручки · Сравнение себестоимости</div>
+    </div>
+
+    <!-- CAPEX visual -->
+    <div class="reveal reveal-delay-1">
+      <div class="ct" style="margin-bottom:14px">Структура CAPEX — общий объём ~18–33 млн USD · Три этапа</div>
+      <div class="capex-bars">
+        <div class="cx-bar-g">
+          <div class="cx-bar" style="height:110px;background:var(--gm);border:.5px solid var(--goldb)"><span>1.4 $M</span></div>
+          <div class="cx-lbl">Ризомы<br>и посадка</div>
+        </div>
+        <div class="cx-bar-g">
+          <div class="cx-bar" style="height:78px;background:var(--gm);border:.5px solid var(--goldb)"><span>0.96 $M</span></div>
+          <div class="cx-lbl">Орошение<br>drip</div>
+        </div>
+        <div class="cx-bar-g">
+          <div class="cx-bar" style="height:64px;background:var(--gm);border:.5px solid var(--goldb)"><span>0.8 $M</span></div>
+          <div class="cx-lbl">Инфра-<br>структура</div>
+        </div>
+        <div class="cx-bar-g">
+          <div class="cx-bar" style="height:52px;background:rgba(50,110,200,.4);border:.5px solid rgba(88,150,240,.3)"><span>0.64 $M</span></div>
+          <div class="cx-lbl">MRV<br>Verra</div>
+        </div>
+        <div class="cx-bar-g">
+          <div class="cx-bar" style="height:55px;background:rgba(50,110,200,.4);border:.5px solid rgba(88,150,240,.3)"><span>0.7 $M</span></div>
+          <div class="cx-lbl">НЯЦ<br>контроль</div>
+        </div>
+        <div class="cx-bar-g">
+          <div class="cx-bar" style="height:120px;background:rgba(201,168,76,.35);border:.5px solid var(--goldb)"><span>1.6 $M</span></div>
+          <div class="cx-lbl">Пульп-<br>пилот</div>
+        </div>
+        <div class="cx-bar-g" style="opacity:.75">
+          <div class="cx-bar" style="height:100px;background:rgba(201,168,76,.2);border:.5px dashed var(--goldd)"><span style="color:var(--goldd)">6–8 $M</span></div>
+          <div class="cx-lbl" style="color:var(--goldd)">Крафт-завод<br>(Этап 2)</div>
+        </div>
+        <div class="cx-bar-g" style="opacity:.6">
+          <div class="cx-bar" style="height:148px;background:rgba(201,168,76,.12);border:.5px dashed var(--goldd)"><span style="color:var(--goldd)">9–17 $M</span></div>
+          <div class="cx-lbl" style="color:var(--goldd)">Полн. инт-<br>ция (Этап 3)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- revenue chart + metrics -->
+    <div class="g2 reveal reveal-delay-2" style="margin-top:24px;align-items:start">
+      <div>
+        <div class="revenue-chart-wrap">
+          <div class="ct" style="margin-bottom:12px">Прогноз выручки Казполиграф — базовый сценарий (млн ₸)</div>
+          <svg viewBox="0 0 420 200" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+            <line x1="40" y1="20" x2="420" y2="20" stroke="rgba(201,168,76,.1)" stroke-width=".5"/>
+            <line x1="40" y1="60" x2="420" y2="60" stroke="rgba(201,168,76,.1)" stroke-width=".5"/>
+            <line x1="40" y1="100" x2="420" y2="100" stroke="rgba(201,168,76,.1)" stroke-width=".5"/>
+            <line x1="40" y1="140" x2="420" y2="140" stroke="rgba(201,168,76,.1)" stroke-width=".5"/>
+            <text x="32" y="23" fill="rgba(237,232,220,.35)" font-size="8" text-anchor="end" font-family="Segoe UI">20 000</text>
+            <text x="32" y="63" fill="rgba(237,232,220,.35)" font-size="8" text-anchor="end" font-family="Segoe UI">15 000</text>
+            <text x="32" y="103" fill="rgba(237,232,220,.35)" font-size="8" text-anchor="end" font-family="Segoe UI">10 000</text>
+            <text x="32" y="143" fill="rgba(237,232,220,.35)" font-size="8" text-anchor="end" font-family="Segoe UI">5 000</text>
+            <!-- 2026: 13200 = 105.6px from base at y=160 -->
+            <rect x="52" y="54.4" width="72" height="105.6" fill="#1c5c38" rx="2"/>
+            <rect x="52" y="44.0" width="72" height="10.4" fill="#c9a84c" rx="2" opacity=".7"/>
+            <text x="88" y="174" fill="rgba(237,232,220,.5)" font-size="9" text-anchor="middle" font-family="Segoe UI">2026</text>
+            <text x="88" y="40" fill="#c9a84c" font-size="10" text-anchor="middle" font-family="EB Garamond,Georgia">13 200</text>
+            <!-- 2027: 15800 = 126.4px -->
+            <rect x="144" y="33.6" width="72" height="126.4" fill="#26784a" rx="2"/>
+            <rect x="144" y="22.0" width="72" height="11.6" fill="#c9a84c" rx="2" opacity=".7"/>
+            <text x="180" y="174" fill="rgba(237,232,220,.5)" font-size="9" text-anchor="middle" font-family="Segoe UI">2027</text>
+            <text x="180" y="18" fill="#c9a84c" font-size="10" text-anchor="middle" font-family="EB Garamond,Georgia">15 800</text>
+            <!-- 2028: 18200 = 145.6px -->
+            <rect x="236" y="14.4" width="72" height="145.6" fill="#26784a" rx="2"/>
+            <rect x="236" y="4.4" width="72" height="10" fill="#c9a84c" rx="2" opacity=".7"/>
+            <text x="272" y="174" fill="rgba(237,232,220,.5)" font-size="9" text-anchor="middle" font-family="Segoe UI">2028</text>
+            <text x="272" y="172" fill="#c9a84c" font-size="10" text-anchor="middle" font-family="EB Garamond,Georgia">18 200</text>
+            <!-- 2029: 20500 = 164px -->
+            <rect x="328" y="0" width="72" height="160" fill="#1E7048" rx="2"/>
+            <text x="364" y="174" fill="rgba(237,232,220,.5)" font-size="9" text-anchor="middle" font-family="Segoe UI">2029</text>
+            <text x="364" y="172" fill="#c9a84c" font-size="10" text-anchor="middle" font-family="EB Garamond,Georgia">20 500</text>
+            <!-- legend -->
+            <rect x="52" y="186" width="10" height="8" fill="#26784a" rx="1"/>
+            <text x="66" y="194" fill="rgba(237,232,220,.5)" font-size="8" font-family="Segoe UI">Биоупаковка</text>
+            <rect x="150" y="186" width="10" height="8" fill="#c9a84c" rx="1" opacity=".7"/>
+            <text x="164" y="194" fill="rgba(237,232,220,.5)" font-size="8" font-family="Segoe UI">Carbon VCM</text>
+          </svg>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card">
+          <div class="ct">Ключевые финансовые метрики (пилот 5 000 га)</div>
+          <table class="tbl" style="margin-top:6px">
+            <tbody>
+              <tr><td>IRR</td><td style="text-align:right;font-family:var(--serif);font-size:14px;color:var(--gold)">15.8–18.2%</td></tr>
+              <tr><td>NPV (дисконт 12%)</td><td style="text-align:right;font-family:var(--serif);font-size:14px;color:var(--gold)">+1 850–2 450 млн ₸</td></tr>
+              <tr><td>Payback period</td><td style="text-align:right;font-family:var(--serif);font-size:14px">6.8–7.5 лет</td></tr>
+              <tr><td>С грантами 30%</td><td style="text-align:right;font-family:var(--serif);font-size:14px;color:var(--green-soft)">5.2 года</td></tr>
+              <tr><td>EBITDA margin (2030+)</td><td style="text-align:right;font-family:var(--serif);font-size:14px;color:var(--gold)">45–55%</td></tr>
+              <tr><td>CAGR выручки 2026–2029</td><td style="text-align:right;font-family:var(--serif);font-size:14px">15.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="strip sa">
+          <span class="sico">🏦</span>
+          <div>
+            <div class="strip-title" style="color:var(--gold)">Источники финансирования</div>
+            <p>40% — ГЧП / гранты (Таза Қазақстан, GCF, МЭГПР) · 30% — Зелёные облигации AIFC SPV · 30% — Equity ESG-фондов (ЕС, КНР, Узбекистан)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- cost comparison -->
+    <div class="reveal reveal-delay-3" style="margin-top:24px">
+      <div class="ct" style="margin-bottom:14px">Сравнение себестоимости сырья — конкурентное преимущество мискантуса</div>
+      <div class="compare-grid">
+        <div class="cmp-card cmp-own">
+          <div class="ct" style="color:#7DCBA4">Мискантус СИЯП (год 5+)</div>
+          <div class="cmp-price">$120–180/т пульпы</div>
+          <div class="cd">в 2.5–3x дешевле импорта · OPEX 180 тыс.₸/га/год · ESG-сертификат · нет валютного риска</div>
+          <div style="margin-top:10px"><span class="badge bg">−60% vs импорт</span></div>
+        </div>
+        <div class="cmp-card cmp-imp">
+          <div class="ct">Импортная целлюлоза (РФ/КНР)</div>
+          <div class="cmp-price">$380–520/т CIF Семей</div>
+          <div class="cd">Волатильность ±25–40%/год · задержки поставок · нет ESG · валютный риск KZT/USD</div>
+          <div style="margin-top:10px"><span class="badge ba">Базовый уровень</span></div>
+        </div>
+        <div class="cmp-card cmp-pla">
+          <div class="ct" style="color:#F5887A">Пластик r-PET</div>
+          <div class="cmp-price">$700–1 200/т</div>
+          <div class="cd">EU Green Deal штрафы · запрет одноразового пластика РК 2025 · репутационные риски · CO₂ плюс</div>
+          <div style="margin-top:10px"><span style="display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;background:rgba(200,60,50,.2);color:#F5887A;border:.5px solid rgba(200,60,50,.4)">Уходящий тренд</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ S5 ROADMAP ══════════════════════ -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">Блок 5 — Реализация</div>
+      <div class="sec-accent"></div>
+      <h2 class="sec-title">Дорожная карта 2026–2032</h2>
+      <div class="sec-sub">Три фазы · Пилот → Масштабирование → Индустриальное плато</div>
+    </div>
+
+    <div class="timeline reveal reveal-delay-1">
+      <div class="tl-spine"></div>
+
+      <!-- Phase 1 -->
+      <div class="tl-item">
+        <div class="tl-content">
+          <div class="tl-year">Q1 2026 — Q4 2027</div>
+          <div class="tl-tag tl-tag-a">Фаза I — Пилот</div>
+          <div class="tl-head">5 000 га · $4.8 млн CAPEX</div>
+          <ul class="dots">
+            <li>Меморандум консорциума, финализация ТЭО, выбор участков</li>
+            <li>Регистрация SPV в МФЦА, договор ГЧП с акиматом области Абай</li>
+            <li>Посадка 1 500 → 5 000 га мискантуса + drip-орошение</li>
+            <li>Запуск пульп-пилота 5–10 тыс. т/год (Soda/CTMP)</li>
+            <li>Первый мониторинг НЯЦ + МRV-верификация по Verra VM0042</li>
+          </ul>
+        </div>
+        <div class="tl-dot-wrap"><div class="tl-dot done"></div></div>
+        <div style="flex:1"></div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="tl-item">
+        <div style="flex:1"></div>
+        <div class="tl-dot-wrap"><div class="tl-dot active"></div></div>
+        <div class="tl-content">
+          <div class="tl-year">2028 — 2030</div>
+          <div class="tl-tag tl-tag-b">Фаза II — Масштабирование</div>
+          <div class="tl-head">50 000 га · IRR 15.8–18.2%</div>
+          <ul class="dots">
+            <li>Первые верифицированные кредиты Verra/AIFC — листинг на AIX</li>
+            <li>Оффтейк биомассы/пульпы → ТОО «Казполиграф» (долгосрочный контракт)</li>
+            <li>Крафт-завод 20–40 тыс. т/год (Этап 2, CAPEX $6–8 млн)</li>
+            <li>Экспорт биоупаковки в ЦА, КНР, Вьетнам, Корею</li>
+            <li>ESG-отчётность по GRI + публичный ESG-рейтинг AIFC</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="tl-item">
+        <div class="tl-content">
+          <div class="tl-year">2031 — 2032+</div>
+          <div class="tl-tag tl-tag-c">Фаза III — Индустриальное плато</div>
+          <div class="tl-head">726 000 га · EBITDA 45–55%</div>
+          <ul class="dots">
+            <li>Полное покрытие 726 000 га пригодных земель области Абай</li>
+            <li>1.45 млн тCO₂/год секвестрации · доход $11–17 млн/год</li>
+            <li>Полная вертикальная интеграция Казполиграф (снижение себестоимости −25%)</li>
+            <li>Лидерство ЦА в экологичной упаковке · 20–25% доля регионального рынка</li>
+            <li>Флагман углеродной нейтральности РК к 2060 · ~1.1% годовой цели</li>
+          </ul>
+        </div>
+        <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+        <div style="flex:1"></div>
+      </div>
+    </div>
+
+    <!-- milestones -->
+    <div class="reveal reveal-delay-2">
+      <table class="tbl">
+        <thead><tr><th>Контрольная точка</th><th>Срок</th><th>Ответственный</th><th>Статус</th></tr></thead>
+        <tbody>
+          <tr><td>Меморандум консорциума + ТЭО</td><td>Q1 2026</td><td>ТОО «Абай-Гермес»</td><td><span class="badge bg">Выполнено</span></td></tr>
+          <tr><td>Регистрация SPV в МФЦА + ГЧП</td><td>Q2 2026</td><td>Абай-Гермес + Акимат</td><td><span class="badge ba">В работе</span></td></tr>
+          <tr><td>Первые 1 500 га посажено</td><td>Q4 2026</td><td>СПК «Абай» + НЯЦ</td><td><span class="badge ba">В работе</span></td></tr>
+          <tr><td>Первые кредиты Verra верифицированы</td><td>Q1 2028</td><td>CarbonIQ / Verra</td><td><span class="badge bb">Цель</span></td></tr>
+          <tr><td>Оффтейк биомассы → Казполиграф</td><td>Q3 2028</td><td>ТОО «Казполиграф»</td><td><span class="badge bb">Цель</span></td></tr>
+          <tr><td>Масштаб 50 000 га достигнут</td><td>2030</td><td>Консорциум</td><td><span class="badge bb">Цель</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ TEAM ══════════════════════ -->
+<section id="team">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">Команда и Партнёры</div>
+      <div class="sec-accent"></div>
+      <h2 class="sec-title">Консорциум и экосистема</h2>
+      <div class="sec-sub">Пять якорных участников · Расширенная сеть международных партнёров</div>
+    </div>
+    <div class="partner-row reveal reveal-delay-1">
+      <div class="p-card">
+        <div class="p-icon">🏗️</div>
+        <div class="p-role">Интегратор · Оператор</div>
+        <div class="p-name">ТОО «Абай-Гермес»</div>
+        <div class="p-desc">Управление кластером, MRV, SPV МФЦА, привлечение инвестиций, ГЧП-оператор</div>
+      </div>
+      <div class="p-card">
+        <div class="p-icon">📦</div>
+        <div class="p-role">Оффтейкер · Производитель</div>
+        <div class="p-name">ТОО «Казполиграф»</div>
+        <div class="p-desc">432 млн ед./год Pure-Pak, гарантированный закуп пульпы, экспорт упаковки в ЦА</div>
+      </div>
+      <div class="p-card">
+        <div class="p-icon">💻</div>
+        <div class="p-role">IT-платформа · Аналитика</div>
+        <div class="p-name">ТОО «ИнфоБис»</div>
+        <div class="p-desc">Цифровая MRV-платформа, IoT-мониторинг плантаций, блокчейн-реестр кредитов</div>
+      </div>
+      <div class="p-card">
+        <div class="p-icon">🏛️</div>
+        <div class="p-role">Государственный партнёр</div>
+        <div class="p-name">Акимат области Абай</div>
+        <div class="p-desc">Земли СИЯП, ГЧП-гарантии, СПК «Абай», интеграция в рег. программы</div>
+      </div>
+      <div class="p-card">
+        <div class="p-icon">⚛️</div>
+        <div class="p-role">Научный партнёр</div>
+        <div class="p-name">НЯЦ РК (Курчатов)</div>
+        <div class="p-desc">Радиационный мониторинг биомассы, паспортизация участков СИЯП, допуск к переработке</div>
+      </div>
+    </div>
+
+    <div class="g2 reveal reveal-delay-2" style="align-items:start">
+      <div class="card">
+        <div class="ct" style="margin-bottom:10px">Углерод и верификация</div>
+        <ul class="dots">
+          <li>Verra / Gold Standard — стандарты MRV и эмиссия VCU</li>
+          <li>AIFC Carbon Platform (AIX) — торговля кредитами</li>
+          <li>Eurasian Carbon / CarbonIQ — технический партнёр</li>
+          <li>IAEA Vienna — фиторемедиация, международная экспертиза</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ct" style="margin-bottom:10px">Технологии и финансирование</div>
+        <ul class="dots">
+          <li>ANDRITZ / Valmet — оборудование пульп-завода</li>
+          <li>Agrikinetics UK — агротехника, ризомный питомник</li>
+          <li>Baiterek / DBK / IDF — льготное лизинговое финансирование</li>
+          <li>Green Climate Fund / ЕБРР — гранты и зелёные облигации</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ CTA ══════════════════════ -->
+<section id="cta">
+  <div class="cta-inner reveal">
+    <div class="sec-label" style="text-align:center">Call to Action</div>
+    <h2 class="cta-title">
+      Присоединяйтесь к созданию<br><em>флагмана зелёной экономики</em> ЦА
+    </h2>
+    <div class="cta-sub">Инвесторы · Государственные партнёры · Технологические компании · Экспортёры упаковки</div>
+
+    <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:8px">
+      <div class="kpi-card" style="min-width:130px"><div class="kpi-num" style="color:var(--gold)">IRR 14–22%</div><div class="kpi-lbl">норма доходности</div></div>
+      <div class="kpi-card" style="min-width:130px"><div class="kpi-num">Payback 5.2 г.</div><div class="kpi-lbl">с грантами 30%</div></div>
+      <div class="kpi-card" style="min-width:130px"><div class="kpi-num" style="color:var(--green-soft)">200–500 мест</div><div class="kpi-lbl">рабочих мест</div></div>
+      <div class="kpi-card" style="min-width:130px"><div class="kpi-num">EBITDA 45%+</div><div class="kpi-lbl">маржа после 2030</div></div>
+    </div>
+
+    <div class="contacts-row">
+      <div class="c-card">
+        <div class="c-org">ТОО «Абай-Гермес»</div>
+        <div class="c-role">Интегратор · Оператор кластера</div>
+        <div class="c-row"><span class="c-ico">📍</span><span>г. Семей, область Абай, РК</span></div>
+        <div class="c-row"><span class="c-ico">📧</span><span>info@abay-germes.kz</span></div>
+        <div class="c-row"><span class="c-ico">🌐</span><span>abay-germes.kz</span></div>
+      </div>
+      <div class="c-card">
+        <div class="c-org">ТОО «Казполиграф»</div>
+        <div class="c-role">Оффтейкер · Производитель упаковки</div>
+        <div class="c-row"><span class="c-ico">📍</span><span>г. Семей, ул. Промышленная</span></div>
+        <div class="c-row"><span class="c-ico">📧</span><span>export@kazpoligraf.kz</span></div>
+        <div class="c-row"><span class="c-ico">🌐</span><span>kazpoligraf.kz</span></div>
+      </div>
+      <div class="c-card">
+        <div class="c-org">ТОО «ИнфоБис»</div>
+        <div class="c-role">IT-платформа · MRV-цифровизация</div>
+        <div class="c-row"><span class="c-ico">📍</span><span>г. Семей / г. Алматы</span></div>
+        <div class="c-row"><span class="c-ico">📧</span><span>contact@infobis.kz</span></div>
+        <div class="c-row"><span class="c-ico">🌐</span><span>infobis.kz</span></div>
+      </div>
+    </div>
+
+    <div class="cta-badges">
+      <div class="cbadge cb-g">Verra Certified</div>
+      <div class="cbadge cb-a">AIFC Carbon Platform</div>
+      <div class="cbadge cb-g">ГЧП Казахстан</div>
+      <div class="cbadge cb-b">Green Climate Fund</div>
+      <div class="cbadge cb-a">Таза Қазақстан</div>
+      <div class="cbadge cb-g">Carbon Neutral 2060</div>
+      <div class="cbadge cb-b">EU Green Deal Ready</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  КОНФИДЕНЦИАЛЬНО · CARBON + BIOPACKAGING CLUSTER ABAY · МАЙ 2026 · ТОО «АБАЙ-ГЕРМЕС» · ТОО «КАЗПОЛИГРАФ» · ТОО «ИНФОБИС»
+</footer>
+
+<!-- ══════════════════════ JS ══════════════════════ -->
+<script>
+/* ── Sticky nav + active section ── */
+const nav=document.getElementById('nav');
+const sections=[...document.querySelectorAll('section[id],#hero')];
+const links=[...document.querySelectorAll('.nav-links a')];
+function onScroll(){
+  nav.classList.toggle('scrolled',window.scrollY>40);
+  const cy=window.scrollY+80;
+  let active=null;
+  sections.forEach(s=>{if(s.offsetTop<=cy)active=s.id});
+  links.forEach(a=>{
+    const href=a.getAttribute('href').slice(1);
+    a.classList.toggle('active',href===active);
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+
+/* ── Mobile menu ── */
+function toggleMenu(){
+  document.getElementById('mob-menu').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('mob-menu').classList.remove('open');
+}
+
+/* ── Scroll Reveal ── */
+const ro=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}
+  });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+/* ── Counter animation for hero KPIs ── */
+function animateCounters(){
+  document.querySelectorAll('.hkpi-v').forEach(el=>{
+    const text=el.textContent;
+    el.style.opacity='0';
+    setTimeout(()=>{
+      el.style.transition='opacity .4s';
+      el.style.opacity='1';
+    },900);
+  });
+}
+animateCounters();
+</script>
+</body>
+</html>
